@@ -179,8 +179,14 @@ body.pc .star-badge{display:inline-flex}
 .steps li{counter-increment:s;border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:#fff;display:flex;gap:12px;align-items:flex-start;font-size:14.5px;color:var(--mute)}
 .steps li::before{content:counter(s);flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font:700 13px/26px Inter;text-align:center}
 .steps b{display:block;color:var(--ink);font-size:15px}
-.social{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
-.social span{border:1px dashed #C9CFDA;border-radius:999px;padding:7px 14px;font-size:13.5px;color:var(--mute)}
+.social{display:grid;gap:10px;margin-top:22px}
+@media(min-width:720px){.social{grid-template-columns:repeat(3,1fr)}}
+.social a{display:flex;align-items:center;gap:14px;border:1px solid var(--line);border-radius:18px;padding:14px 16px;background:#fff;text-decoration:none;box-shadow:0 1px 2px rgba(21,26,35,.04);transition:border-color .2s,box-shadow .2s,transform .15s}
+.social a:hover{border-color:#cfd5df;box-shadow:var(--sh)}
+.social a:active{transform:scale(.98)}
+.social i{flex:none;width:42px;height:42px;border-radius:12px;display:grid;place-items:center;color:#fff;background:var(--c)}
+.social span{font-size:13px;color:var(--mute);line-height:1.45}
+.social b{display:block;font-size:15px;color:var(--ink)}
 
 /* ===== 評論 ===== */
 .rvtop{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin-bottom:12px;border:1px solid var(--line);border-radius:22px;padding:20px;background:var(--bg2)}
@@ -362,7 +368,11 @@ footer{padding:30px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     <div class="cell"><img src="img/tent.jpg" alt="" loading="lazy"><b>戶外電源</b><span>露營、擺攤、停電備用</span><span class="ask">歡迎詢價</span></div>
   </div>
   <ol class="steps"><li><span><b>LINE 告訴我們用途與日期</b>幫你確認現貨、搭配配件</span></li><li><span><b>到取件點拿設備</b>現場確認狀況、付押金</span></li><li><span><b>用完歸還</b>檢查無誤，押金全額退還</span></li></ol>
-  <div class="social"><span>Facebook 粉絲專頁（上線時串接）</span><span>Instagram（上線時串接）</span></div>
+  <div class="social">
+    <a href="https://www.gearly.biz/" target="_blank" rel="noopener"><i style="--c:#142B4A"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg></i><span><b>官方網站</b>gearly.biz</span></a>
+    <a href="https://www.gearly.biz/blog" target="_blank" rel="noopener"><i style="--c:#356AE6"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M5 4h10l4 4v12H5z"/><path d="M9 12h6M9 16h6M9 8h3"/></svg></i><span><b>官方部落格</b>租借知識與活動分享</span></a>
+    <a href="https://line.me/R/ti/p/@965idpdc" target="_blank" rel="noopener"><i style="--c:#06C755"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 3.9 3.5 7.2 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5 1.1-.4 5.9-3.5 8-6C21.4 14.3 22 12.7 22 11c0-4.4-4.5-8-10-8z"/></svg></i><span><b>LINE 官方帳號</b>@965idpdc・預約與詢價</span></a>
+  </div>
 </div></section>
 
 <!-- ⑤ 精選顧客評價（C） -->
@@ -496,7 +506,7 @@ const F=[
  ['基本','手機、平板、電腦皆可瀏覽','a'],
  ['基本','網頁標題與描述設定','a',null,1],
  ['曝光','服務項目與價目表','b'],
- ['曝光','FB、IG 社群連結','b'],
+ ['曝光','官網、部落格與社群連結','b'],
  ['曝光','在地關鍵字 SEO','b',null,1],
  ['曝光','上架平台店家列表','b',null,1],
  ['曝光','平台列表優先排序','c',null,1],
