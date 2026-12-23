@@ -14,7 +14,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LocalBusiness","name":"Gearly 裝備力","description":"台北、台中 3C 設備租借：筆電、投影機、遊戲主機、音響","telephone":"+886-958-967-922","areaServed":["台北市","台中市"],"priceRange":"NT$1,080 起／天"}</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:130px}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{
   --ink:#151A23;--mute:#697386;--line:#E7EAF0;--bg2:#F7F8FA;--navy:#142B4A;--blue:#356AE6;
   --A:#8A94A6;--B:#356AE6;--C:#142B4A;--line-green:#06C755;
@@ -27,14 +27,33 @@ button,input,select,textarea{font:inherit;color:inherit}
 h1,h2,h3{text-wrap:balance}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}::view-transition-group(*){animation:none!important}}
 .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
-.sec{padding:72px 0;position:relative}
+.sec{padding:88px 0;position:relative;counter-increment:sec}
+#photos,#featured,#news,#booking,#compare{background:var(--bg2)}
+.sec[id]>.wrap::before{content:counter(sec,decimal-leading-zero);position:absolute;right:20px;top:-6px;font:800 clamp(64px,16vw,120px)/1 Inter;letter-spacing:-.05em;color:rgba(20,43,74,.055);pointer-events:none}
+.sec[id]>.wrap{position:relative}
+body{counter-reset:sec}
 .sec+.sec{border-top:1px solid var(--line)}
-.h2{font-size:clamp(26px,5.6vw,38px);font-weight:800;line-height:1.25;letter-spacing:-.02em}
-.sub{color:var(--mute);margin:10px 0 28px;max-width:34em}
+.h2{font-size:clamp(30px,7.4vw,48px);font-weight:800;line-height:1.18;letter-spacing:-.03em}
+.sub{color:var(--mute);margin:12px 0 32px;max-width:32em;font-size:17px}
 
 /* ===== 方案切換列 ===== */
-.planbar{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.8);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
-.planbar .in{max-width:1040px;margin:0 auto;padding:10px 14px}
+.planbar{position:fixed;top:0;left:0;right:0;z-index:30;background:rgba(255,255,255,.8);backdrop-filter:saturate(1.6) blur(16px);-webkit-backdrop-filter:saturate(1.6) blur(16px);border-bottom:1px solid var(--line)}
+.fold{display:grid;grid-template-rows:1fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+.planbar.mini .fold{grid-template-rows:0fr}
+.planbar .in{max-width:1040px;width:100%;margin:0 auto;padding:0 14px;overflow:hidden;min-height:0}
+.planbar .seg{margin-top:10px}
+.planbar .meter{margin-bottom:8px}
+/* 章節選單：一直留著，告訴你現在在哪一區 */
+.toc{display:flex;align-items:center;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:1040px;margin:0 auto;padding:7px 12px;border-top:1px solid var(--line)}
+.toc::-webkit-scrollbar{display:none}
+.toc a,.toc button{flex:none;font-size:13px;font-weight:600;color:var(--mute);text-decoration:none;padding:6px 12px;border-radius:999px;display:flex;align-items:center;gap:5px;transition:background .25s,color .25s;border:0;background:none;cursor:pointer;white-space:nowrap}
+.toc a em{font:700 11px Inter;font-style:normal;opacity:.6}
+.toc a.on{background:var(--navy);color:#fff}
+.toc a svg{display:none}
+.toc a.lk{color:#A9B0BD}
+.toc a.lk svg{display:block}
+.toc #tocPlan{border:1px solid var(--line);background:#fff;color:var(--navy);font-weight:700;margin-right:4px}
+.prog{height:2px;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
 .seg{position:relative;display:grid;grid-template-columns:repeat(3,1fr);background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:3px}
 .seg .pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px)/3);border-radius:11px;background:#fff;box-shadow:0 1px 2px rgba(21,26,35,.06),0 6px 16px -6px rgba(20,43,74,.25);transition:transform .4s cubic-bezier(.3,1.25,.5,1)}
 body.pb .seg .pill{transform:translateX(100%)}
@@ -278,7 +297,7 @@ footer{padding:30px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
 </head>
 <body class="pc">
 
-<div class="planbar"><div class="in">
+<div id="pspace" aria-hidden="true"></div><div class="planbar" id="pbar"><div class="fold"><div class="in">
   <div class="seg" role="group" aria-label="切換網站方案">
     <span class="pill" aria-hidden="true"></span>
     <button data-p="a"><b>方案 A</b><small>輕量入門</small></button>
@@ -286,7 +305,7 @@ footer{padding:30px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
     <button data-p="c" aria-pressed="true"><b>方案 C</b><small>旗艦完整</small></button>
   </div>
   <div class="meter"><span>本方案 <b id="mN">17</b>／17 項功能</span><div class="track"><div class="fill" id="mBar"></div></div><a href="#compare">比較表</a></div>
-</div></div>
+</div></div><nav class="toc" id="toc" aria-label="頁面章節"><button type="button" id="tocPlan" aria-label="展開方案切換">方案 C</button><a href="#top" data-s="top"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>首頁</a><a href="#where" data-s="where"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>據點</a><a href="#photos" data-s="photos"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>照片</a><a href="#menu" data-s="menu"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>價目</a><a href="#featured" data-s="featured"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>精選評價</a><a href="#reviews" data-s="reviews"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>評論</a><a href="#news" data-s="news"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>活動</a><a href="#faq" data-s="faq"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>問答</a><a href="#booking" data-s="booking"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>預約</a><a href="#behind" data-s="behind"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>幕後設定</a><a href="#compare" data-s="compare"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg>比較表</a></nav><div class="prog" id="prog"></div></div>
 <p class="disc">提案示範，非 Gearly 裝備力官方網站。照片為免費授權示意圖，評論區的留言為示範資料。</p>
 
 <section class="plan" aria-live="polite"><div class="in"><div class="nm"><h2 id="pName"></h2><span class="cnt"><b id="pCnt"></b> 項功能</span></div><p id="pDesc"></p><h3 id="pListH"></h3><ul id="pList"></ul></div></section>
@@ -296,7 +315,7 @@ footer{padding:30px 0;font-size:13px;color:var(--mute);border-top:1px solid var(
   <div class="logo">Gearly<span>裝備力・台北台中 3C 租借</span></div>
   <span class="star-badge"><i>★</i> 平台推薦店家</span>
 </header>
-<section class="hero"><div class="wrap grid">
+<section class="hero" id="top"><div class="wrap grid">
   <div>
     <span class="tag ta">方案 A 起・首屏與店家簡介</span>
     <h1 class="kick">明天要用的<br><span class="rot" aria-label="筆電、投影機、PS5、音響"><span>筆電</span><span>投影機</span><span>PS5</span><span>音響</span></span><br>今天就租得到</h1>
@@ -532,6 +551,8 @@ function apply(p){
   $('pName').textContent=P.n; $('pCnt').textContent=n; $('pDesc').textContent=P.d;
   $('pListH').textContent=p==='a'?'包含':'比上一個方案多了'; $('pList').innerHTML=mine.map(f=>`<li>${f[1]}</li>`).join('');
   document.querySelectorAll('.up-b,.up-c').forEach(sec=>{sec.querySelector('.wrap').inert=RANK[p]<RANK[sec.classList.contains('up-b')?'b':'c']});
+  $('tocPlan').textContent='方案 '+p.toUpperCase();
+  toc.querySelectorAll('a').forEach(a=>{const sec=$(a.dataset.s);a.classList.toggle('lk',(sec.classList.contains('up-b')&&p==='a')||(sec.classList.contains('up-c')&&p!=='c'))});
   history.replaceState(null,'','#'+p);
 }
 function setPlan(p,anchor){
@@ -606,7 +627,19 @@ $('bkForm').onsubmit=e=>{e.preventDefault();const m=$('bMsg');
   m.textContent='';location.href='https://line.me/R/oaMessage/@965idpdc/?'+encodeURIComponent(bookText())};
 $('bFrom').min=$('bTo').min=new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Taipei'});
 
-table();newQ();render();$('bPrev').textContent=bookText();
+table();newQ();render();
+/* ---------- 往下滑收起方案列、往上滑叫回來；章節選單一直在 ---------- */
+const pbar=$('pbar'),toc=$('toc');let ly=scrollY;
+addEventListener('scroll',()=>{const y=scrollY,d=y-ly;
+  if(Math.abs(d)>6){pbar.classList.toggle('mini',d>0&&y>240);ly=y}
+  $('prog').style.transform=`scaleX(${y/Math.max(1,document.documentElement.scrollHeight-innerHeight)})`},{passive:true});
+$('tocPlan').onclick=()=>pbar.classList.remove('mini');
+const fit=()=>{if(!pbar.classList.contains('mini'))$('pspace').style.height=pbar.offsetHeight+'px'};fit();addEventListener('resize',fit);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  toc.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id));
+  const a=toc.querySelector(`a[data-s="${e.target.id}"]`);toc.scrollTo({left:a.offsetLeft-toc.clientWidth/2+a.offsetWidth/2,behavior:'smooth'})}),{rootMargin:'-40% 0px -55% 0px'});
+toc.querySelectorAll('a').forEach(a=>io.observe($(a.dataset.s)));
+$('bPrev').textContent=bookText();
 apply({a:'a',b:'b',c:'c'}[location.hash.slice(1)]||'c');
 </script>
 </body>
